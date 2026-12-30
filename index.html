@@ -4,33 +4,174 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jcedeo Interactive</title>
-<meta name="description" content="Jcedeo Interactive, estudio creador de Merge Anthology.">
+<meta name="description" content="Jcedeo Interactive, el estudio de Merge Anthology: fusiona bloques, encadena combos y vence a 15 jefes en tres mundos.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Jcedeo Interactive · Merge Anthology">
+<meta property="og:description" content="Fusiona bloques, encadena combos y vence a 15 jefes en tres mundos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jcedeointeractive.github.io/">
+<meta property="og:image" content="https://jcedeointeractive.github.io/img/portada-ancha.webp">
 <link rel="icon" type="image/png" href="icono.png">
 <style>
   :root { color-scheme: dark; }
-  body { margin: 0; background: #000; color: #e6e0ff; font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; text-align: center; }
-  header { padding: 64px 24px; } header img { width: min(70vw, 340px); height: auto; }
-  main { background: #150a3d; padding: 48px 20px 56px; }
-  main img { width: min(84vw, 440px); height: auto; }
-  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  p { max-width: 520px; margin: 20px auto; }
-  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
-  nav a { padding: 12px 22px; border-radius: 99px; background: #3a2391; color: #fff; text-decoration: none; font-weight: 600; } nav a:hover, nav a:focus-visible { background: #5535c9; }
-  small { color: #a99fd8; font-size: 14px; }
-  footer { padding: 28px 20px 40px; } footer a { color: #7cecf5; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; background: #000; color: #fff; font: 17px/1.55 "Segoe UI", Roboto, system-ui, sans-serif; overflow-x: clip; }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2 { font-weight: 900; line-height: 1.08; margin: 0; text-wrap: balance; }
+  h2 { font-size: clamp(32px, 4.6vw, 52px); }
+  p { margin: 0; } a { color: inherit; }
+  :focus-visible { outline: 3px solid #ffd33d; outline-offset: 3px; border-radius: 6px; }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dentro { width: min(1160px, 100% - 40px); margin-inline: auto; }
+
+  header { position: sticky; top: 0; z-index: 5; background: #000; }
+  header .dentro { display: flex; align-items: center; gap: 28px; height: 68px; }
+  header img { width: 139px; } header nav { display: flex; gap: 4px; margin-left: auto; }
+  header nav a { padding: 11px 14px; text-decoration: none; font-weight: 600; border-radius: 8px; } header nav a:hover { background: #2a2140; }
+  select { min-height: 44px; padding: 0 12px; border: 2px solid #4b3b78; border-radius: 10px; background: #150f28; color: #fff; font: 600 16px "Segoe UI", Roboto, system-ui, sans-serif; }
+
+  .portada { position: relative; background: #3a2aa8; overflow: hidden; }
+  .portada > picture img { width: 100%; height: clamp(480px, 50vw, 780px); object-fit: cover; object-position: 60% 40%; }
+  .portada .dentro { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; }
+  .portada .logo { width: min(35%, 400px); filter: drop-shadow(0 10px 18px #1a0b5599); }
+  .pronto { padding: 13px 24px; border-radius: 14px; background: #ffd33d; color: #2b1500; font-weight: 800; font-size: 18px; box-shadow: 0 5px 0 #b26a00; }
+
+  .cifras { background: #ffd33d; color: #2b1500; }
+  .cifras ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; list-style: none; margin: 0 auto; padding: 24px 0; text-align: center; font-weight: 600; line-height: 1.25; }
+  .cifras b { display: block; font-size: 40px; line-height: 1.05; font-weight: 900; }
+
+  .mundo { overflow: hidden; overflow: clip; }
+  .mundo .dentro { display: grid; grid-template-columns: 1fr 340px; gap: clamp(36px, 7vw, 96px); align-items: center; padding-block: clamp(48px, 6vw, 84px); }
+  .mundo:nth-of-type(even) .dentro { grid-template-columns: 340px 1fr; } .mundo:nth-of-type(even) .movil { order: -1; }
+  .mundo p { font-size: 20px; max-width: 32em; margin-top: 16px; }
+  .movil { padding: 9px; background: #0b0716; border-radius: 34px; box-shadow: 0 0 0 2px var(--luz), 0 22px 44px #0008; } .movil img { width: 100%; border-radius: 26px; }
+  .jefes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 36px; padding: 18px 16px 0; background: var(--suelo); border-radius: 22px; border-bottom: 8px solid var(--luz); }
+  .jefes img { width: 100%; }
+  #reactor { background: #231564; --suelo: #38248f; --luz: #4de1f2; }
+  #alchemist { background: #0c4a44; --suelo: #14655b; --luz: #7be87a; }
+  #bunker { background: #2c5475; --suelo: #3d6c90; --luz: #cfeeff; }
+
+  .estudio { background: #000; text-align: center; padding: clamp(64px, 9vw, 120px) 0; }
+  .estudio p { font-size: 20px; max-width: 30em; margin-inline: auto; }
+  .correo { display: inline-block; margin-top: 28px; padding: 14px 24px; border: 2px solid #fff; border-radius: 14px; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; } .correo:hover { background: #fff; color: #000; }
+  footer { background: #150f28; color: #cfc6e8; font-size: 15px; } footer .dentro { display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: center; padding-block: 22px; } footer span { margin-right: auto; } footer a { padding: 10px 0; }
+
+  @media (max-width: 860px) {
+    header .dentro { gap: 14px; } header nav { display: none; } header select { margin-left: auto; }
+    .mundo .dentro, .mundo:nth-of-type(even) .dentro { grid-template-columns: 1fr; gap: 36px; } .mundo:nth-of-type(even) .movil { order: 0; }
+    .movil { width: min(300px, 82%); margin-inline: auto; } .mundo p { font-size: 18px; }
+  }
+  @media (max-width: 640px) {
+    .portada > picture img { height: auto; }
+    .portada .dentro { justify-content: space-between; align-items: center; padding: 18px 0 24px; } .portada .logo { width: min(78%, 330px); }
+    .cifras ul { grid-template-columns: 1fr 1fr; gap: 18px 12px; } .jefes { gap: 4px; padding: 14px 10px 0; }
+    .correo { padding: 14px 12px; font-size: min(17px, 4.2vw); }
+  }
+
+  /* Fichas del juego que flotan detrás de cada mundo */
+  .mundo { position: relative; view-timeline: --mundo; } .mundo .dentro { position: relative; z-index: 1; }
+  .ficha { position: absolute; width: var(--t, 64px); left: var(--x); top: var(--y); rotate: var(--g, 0deg); } .mundo:nth-of-type(even) .ficha { left: auto; right: var(--x); }
+  @media (max-width: 860px) { .ficha { --t: 58px !important; left: var(--mx) !important; right: auto !important; top: var(--my); } .ficha.no { display: none; } }
+  @media (min-width: 861px) and (max-width: 1360px) { .ficha:nth-child(1), .ficha:nth-child(6) { display: none; } }
+
+  /* Movimiento: la clase .anima solo está si el navegador puede y el visitante no pidió menos movimiento. Solo transform y opacity. */
+  .anima .texto h2, .anima .texto p { opacity: 0; transform: translateX(var(--lado, -70px)); transition: opacity .5s, transform .7s cubic-bezier(.2, .8, .2, 1); } .anima .mundo:nth-of-type(even) .texto { --lado: 70px; } .anima .texto p { transition-delay: .1s; }
+  .anima .texto.ve h2, .anima .texto.ve p { opacity: 1; transform: none; }
+  .anima .jefes img { opacity: 0; transform: translateY(45%) scale(.3); transform-origin: 50% 100%; transition: opacity .2s, transform .6s cubic-bezier(.3, 1.7, .5, 1); transition-delay: calc(var(--n) * 90ms); }
+  .anima .jefes.ve img { opacity: 1; transform: none; animation: respira 1.5s calc(var(--n) * -.37s) ease-in-out infinite alternate; }
+  .anima .jefes img:hover { scale: 1.18; } .jefes img { transform-origin: 50% 100%; }
+  .anima .ficha, .anima .jefes img, .anima .movil { will-change: transform; }
+  @keyframes respira { to { translate: 0 -5px; } }
+  .anima .cifras li { opacity: 0; transform: scale(.5); transition: opacity .25s, transform .5s cubic-bezier(.3, 1.7, .5, 1); transition-delay: calc(var(--n) * 80ms); } .anima .cifras.ve li { opacity: 1; transform: none; }
+  .anima .portada .logo { animation: cae .8s .15s cubic-bezier(.3, 1.5, .5, 1) both; } .anima .pronto { animation: sube .5s .7s cubic-bezier(.3, 1.5, .5, 1) both; }
+  @keyframes cae { from { opacity: 0; transform: translateY(-70px) scale(.7); } } @keyframes sube { from { opacity: 0; transform: translateY(40px); } }
+  /* El logo del estudio se arma como al abrir el juego */
+  .marca { display: block; width: min(74vw, 520px); height: auto; margin: 0 auto 32px; fill: #fff; fill-rule: evenodd; overflow: visible; }
+  .anima .marca .pz { opacity: 0; transform: translate(var(--a, 0), var(--b, 0)); transition: opacity .35s, transform .75s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--n) * 80ms); } .anima .marca.ve .pz { opacity: 1; transform: none; }
+  .anima .cierre > * { opacity: 0; transform: translateY(36px); transition: opacity .5s, transform .6s cubic-bezier(.2, .8, .2, 1); } .anima .cierre.ve > * { opacity: 1; transform: none; } .anima .cierre > :nth-child(2) { transition-delay: .1s; } .anima .cierre > :nth-child(3) { transition-delay: .2s; }
+  /* Lo que sigue al dedo, en los dos sentidos: lo mueve el propio navegador */
+  @supports (animation-timeline: view()) {
+    .anima .portada > picture img { animation: fondo linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
+    .anima .ficha { animation: flota linear both; animation-timeline: --mundo; }
+    .anima .movil { --r: -26deg; animation: gira linear both; animation-timeline: view(); } .anima .mundo:nth-of-type(even) .movil { --r: 26deg; }
+    @keyframes fondo { to { transform: translateY(200px) scale(1.12); } }
+    @keyframes flota { from { transform: translateY(var(--d)) rotate(-28deg); } to { transform: translateY(calc(var(--d) * -1)) rotate(28deg); } }
+    @keyframes gira { from { transform: perspective(1100px) translateY(50px) rotateX(9deg) rotateY(var(--r)) scale(.88); } 42%, 58% { transform: perspective(1100px) translateY(0) rotateX(0) rotateY(0) scale(1); } to { transform: perspective(1100px) translateY(-50px) rotateX(-9deg) rotateY(calc(var(--r) * -1)) scale(.88); } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
+<script>if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anima');</script>
 </head>
 <body>
-<h1>Jcedeo Interactive</h1>
-<header><img src="logo-estudio.svg" width="1503" height="433" alt="Jcedeo Interactive"></header>
-<main>
-<img src="merge-anthology.webp" width="1100" height="621" alt="Merge Anthology">
-<p>Fusiona objetos, vence a los jefes y recorre tres mundos.<br><small lang="en">Merge objects, defeat bosses and travel through three worlds.</small></p>
-<nav>
-<a href="privacidad.html">Política de privacidad<br><small lang="en">Privacy Policy</small></a>
-<a href="terminos.html">Términos de servicio<br><small lang="en">Terms of Service</small></a>
-</nav>
+<header><div class="dentro">
+  <a href="#inicio"><img src="logo-estudio.svg" width="1503" height="433" alt="Jcedeo Interactive"></a>
+  <nav><a href="#reactor" data-t="mundos">Mundos</a><a href="#estudio" data-t="estudio">El estudio</a><a href="#contacto" data-t="contacto">Contacto</a></nav>
+  <label class="oculto" for="idioma" data-t="idioma">Idioma</label>
+  <select id="idioma"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option><option value="fr">Français</option></select>
+</div></header>
+<main id="inicio">
+<div class="portada">
+  <picture><source media="(max-width: 640px)" srcset="img/portada-alta.webp" width="1080" height="1650"><img src="img/portada-ancha.webp" srcset="img/portada-media.webp 1440w, img/portada-ancha.webp 2560w" sizes="max(100vw, 860px)" width="2560" height="1429" alt="" fetchpriority="high"></picture>
+  <div class="dentro">
+    <h1 class="oculto">Jcedeo Interactive · Merge Anthology</h1>
+    <img class="logo" src="img/merge-anthology.webp" width="1100" height="621" alt="Merge Anthology">
+    <p class="pronto" data-t="pronto">Próximamente en Google Play</p>
+  </div>
+</div>
+<div class="cifras"><ul class="dentro">
+  <li><b>3</b><span data-t="tres">mundos</span></li><li><b>75</b><span data-t="niveles">niveles</span></li><li><b>15</b><span data-t="jefes">jefes</span></li><li><b>8</b><span data-t="poderes">potenciadores</span></li>
+</ul></div>
+<section class="mundo" id="reactor"><div class="dentro">
+  <div class="texto"><h2 data-t="t1">El Último Reactor</h2><p data-t="p1">El pequeño robot K-7 huye de un agujero negro. Cada fusión lo aleja un poco más.</p><div class="jefes" role="img" data-a="j1" aria-label="Los cinco jefes de El Último Reactor"></div></div>
+  <div class="movil"><img data-i="reactor" src="img/reactor-es.webp" width="640" height="1138" loading="lazy" decoding="async" alt=""></div>
+</div></section>
+<section class="mundo" id="alchemist"><div class="dentro">
+  <div class="texto"><h2 data-t="t2">Alquimista de Medianoche</h2><p data-t="p2">La maestra Ilyra atiende pedidos imposibles. Crea justo el objeto que pide cada cliente.</p><div class="jefes" role="img" data-a="j2" aria-label="Los cinco jefes de Alquimista de Medianoche"></div></div>
+  <div class="movil"><img data-i="alchemist" src="img/alchemist-es.webp" width="640" height="1138" loading="lazy" decoding="async" alt=""></div>
+</div></section>
+<section class="mundo" id="bunker"><div class="dentro">
+  <div class="texto"><h2 data-t="t3">Crónicas del Búnker</h2><p data-t="p3">El sargento Ruiz resiste al frío. Rompe el hielo, reúne provisiones y repara el refugio con tus combos.</p><div class="jefes" role="img" data-a="j3" aria-label="Los cinco jefes de Crónicas del Búnker"></div></div>
+  <div class="movil"><img data-i="bunker" src="img/bunker-es.webp" width="640" height="1138" loading="lazy" decoding="async" alt=""></div>
+</div></section>
+<div class="estudio" id="estudio"><div class="dentro">
+  <svg class="marca" viewBox="0 0 1503 433" role="img" aria-label="Jcedeo Interactive"><g class="pz" style="--n:0;--a:-90px;--b:-90px"><path d="M0 0H218V143L137 218V80H79Z"/></g><g class="pz" style="--n:1;--a:-90px;--b:90px"><path d="M87 231V302L218 174V287L73 431Q63 437 54 431L4 382V309Z"/></g><g class="pz" style="--n:2;--a:90px;--b:-90px"><path d="M250 0H453Q461 0 461 8V118L425 80H323V170L242 140V8Q242 0 250 0Z"/></g><g class="pz" style="--n:3;--a:90px;--b:90px"><path d="M242 172L323 206V252L373 302V231L455 309V382L405 431Q396 437 387 431L242 287Z"/></g><g class="pz" style="--n:5;--a:0px;--b:70px"><g transform="translate(505)"><path d="M0 0H204L230 28V98H162V70H106V114H150V171H106V215H162V187H230V257L204 285H0V215H24V70H0Z"/></g></g><g class="pz" style="--n:6;--a:0px;--b:70px"><g transform="translate(757)"><path d="M0 0H180L236 58V227L180 285H0V215H24V70H0ZM106 70V215H142L154 203V82L142 70Z"/></g></g><g class="pz" style="--n:7;--a:0px;--b:70px"><g transform="translate(1015)"><path d="M0 0H204L230 28V98H162V70H106V114H150V171H106V215H162V187H230V257L204 285H0V215H24V70H0Z"/></g></g><g class="pz" style="--n:8;--a:0px;--b:70px"><g transform="translate(1267)"><path d="M56 0H180L236 58V227L180 285H56L0 227V58ZM94 70L82 82V203L94 215H142L154 203V82L142 70Z"/></g></g><g class="pz" style="--n:10;--a:0px;--b:40px"><g transform="translate(505 349)"><path transform="translate(0.0)" d="M0 0H18V84H0Z"/><path transform="translate(61.2)" d="M0 84V0H19L44 50V0H62V84H43L18 34V84Z"/><path transform="translate(166.4)" d="M0 0H58V18H38V84H20V18H0Z"/><path transform="translate(267.6)" d="M0 0H50V18H18V33H45V51H18V66H50V84H0Z"/><path transform="translate(360.8)" d="M0 0H46L58 12V41L47 52L60 84H40L29 54H18V84H0ZM18 18V37H35L40 32V23L35 18Z"/><path transform="translate(464.0)" d="M24 0H44L68 84H48L44 68H24L20 84H0ZM34 24L28 51H40Z"/><path transform="translate(575.2)" d="M12 0H44L56 12V29H38V18H18V66H38V55H56V72L44 84H12L0 72V12Z"/><path transform="translate(674.4)" d="M0 0H58V18H38V84H20V18H0Z"/><path transform="translate(775.6)" d="M0 0H18V84H0Z"/><path transform="translate(836.8)" d="M0 0H20L34 57L48 0H68L44 84H24Z"/><path transform="translate(948.0)" d="M0 0H50V18H18V33H45V51H18V66H50V84H0Z"/></g></g></svg>
+  <div class="cierre">
+  <p data-t="somos">Somos el estudio que está creando Merge Anthology.</p>
+  <p id="contacto" data-t="escribe">¿Una duda, un error o una idea? Escríbenos.</p>
+  <a class="correo" href="mailto:mergeanthology.support@gmail.com">mergeanthology.support@gmail.com</a>
+  </div>
+</div></div>
 </main>
-<footer>Soporte / Support: <a href="mailto:mergeanthology.support@gmail.com">mergeanthology.support@gmail.com</a></footer>
+<footer><div class="dentro"><span>© 2026 Jcedeo Interactive. <i data-t="derechos" style="font-style:normal">Todos los derechos reservados.</i></span>
+  <a data-l="privacidad" href="privacidad.html" data-t="priv">Política de privacidad</a><a data-l="terminos" href="terminos.html" data-t="term">Términos de servicio</a></div></footer>
+<script>{
+  const T = {
+    en: { mundos: 'Worlds', estudio: 'The studio', contacto: 'Contact', idioma: 'Language', pronto: 'Coming soon to Google Play', niveles: 'levels', jefes: 'bosses', poderes: 'power-ups', tres: 'worlds', t1: 'The Last Reactor', p1: 'Little robot K-7 is running from a black hole. Every merge pushes it further away.', t2: 'Midnight Alchemist', p2: 'Master Ilyra takes on impossible orders. Create exactly the item each customer wants.', t3: 'Bunker Chronicles', p3: 'Sergeant Ruiz holds out against the cold. Break the ice, gather supplies and repair the shelter with your combos.', j1: 'The five bosses of The Last Reactor', j2: 'The five bosses of Midnight Alchemist', j3: 'The five bosses of Bunker Chronicles', somos: 'We are the studio creating Merge Anthology.', escribe: 'A question, a bug or an idea? Write to us.', derechos: 'All rights reserved.', priv: 'Privacy policy', term: 'Terms of service' },
+    pt: { mundos: 'Mundos', estudio: 'O estúdio', contacto: 'Contato', idioma: 'Idioma', pronto: 'Em breve no Google Play', niveles: 'níveis', jefes: 'chefes', poderes: 'potencializadores', tres: 'mundos', t1: 'O Último Reator', p1: 'O pequeno robô K-7 foge de um buraco negro. Cada fusão o afasta um pouco mais.', t2: 'Alquimista da Meia-Noite', p2: 'A mestra Ilyra atende pedidos impossíveis. Crie exatamente o objeto que cada cliente pede.', t3: 'Crônicas do Bunker', p3: 'O sargento Ruiz resiste ao frio. Quebre o gelo, reúna provisões e conserte o abrigo com seus combos.', j1: 'Os cinco chefes de O Último Reator', j2: 'Os cinco chefes de Alquimista da Meia-Noite', j3: 'Os cinco chefes de Crônicas do Bunker', somos: 'Somos o estúdio que está criando Merge Anthology.', escribe: 'Uma dúvida, um erro ou uma ideia? Escreva para nós.', derechos: 'Todos os direitos reservados.', priv: 'Política de privacidade', term: 'Termos de serviço' },
+    fr: { mundos: 'Mondes', estudio: 'Le studio', contacto: 'Contact', idioma: 'Langue', pronto: 'Bientôt sur Google Play', niveles: 'niveaux', jefes: 'boss', poderes: 'bonus', tres: 'mondes', t1: 'Le Dernier Réacteur', p1: 'Le petit robot K-7 fuit un trou noir. Chaque fusion l’éloigne un peu plus.', t2: 'L’Alchimiste de Minuit', p2: 'Maîtresse Ilyra reçoit des commandes impossibles. Crée exactement l’objet que veut chaque client.', t3: 'Chroniques du Bunker', p3: 'Le sergent Ruiz résiste au froid. Brise la glace, réunis des provisions et répare le refuge avec tes combos.', j1: 'Les cinq boss du Dernier Réacteur', j2: 'Les cinq boss de L’Alchimiste de Minuit', j3: 'Les cinq boss de Chroniques du Bunker', somos: 'Nous sommes le studio qui crée Merge Anthology.', escribe: 'Une question, un bug ou une idée ? Écris-nous.', derechos: 'Tous droits réservés.', priv: 'Politique de confidentialité', term: 'Conditions d’utilisation' }
+  };
+  const $ = (s) => [...document.querySelectorAll(s)]; const S = document.getElementById('idioma'); T.es = {};
+  $('[data-t]').forEach((e) => { T.es[e.dataset.t] = e.textContent; }); $('[data-a]').forEach((e) => { T.es[e.dataset.a] = e.getAttribute('aria-label'); });
+  $('.mundo').forEach((m) => { m.querySelector('.jefes').innerHTML = [1, 2, 3, 4, 5].map((n) => `<img src="img/jefe-${m.id}-${n}.webp" width="100" height="100" loading="lazy" decoding="async" alt="" style="--n:${n}">`).join(''); });
+
+  // Fichas: [x, y, tamaño, recorrido, giro] en ordenador y [x, y] en el teléfono, a los lados de la captura
+  const F = [[1.5, 16, 78, 190, -10, '3%', '50%'], [16, 7, 54, 40, 8, '80%', '58%'], [44, 6, 66, 45, -6, '-5%', '74%'], [30, 85, 60, 45, 10, '86%', '80%'], [52, 83, 78, 50, -8, '', ''], [2, 72, 58, 260, 14, '', '']];
+  $('.mundo').forEach((m) => { m.insertAdjacentHTML('afterbegin', F.map((q, i) => `<img class="ficha${q[5] ? '' : ' no'}" src="img/ficha-${m.id}-${i + 1}.webp" width="60" height="60" alt="" loading="lazy" decoding="async" style="--x:${q[0]}%;--y:${q[1]}%;--t:${q[2]}px;--d:${q[3]}px;--g:${q[4]}deg;--mx:${q[5]};--my:${q[6]}">`).join('')); });
+
+  // Entradas: al asomar se animan y al salir del todo se preparan para la próxima vez, tanto al bajar como al subir
+  if (document.documentElement.classList.contains('anima')) {
+    const cuenta = (e) => { const li = e.querySelectorAll('li'); const t0 = performance.now(); const paso = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 900)); li.forEach((q) => { q.firstChild.textContent = Math.round(q.dataset.v * (1 - (1 - k) ** 3)); }); if (k < 1 && e.classList.contains('ve')) requestAnimationFrame(paso); else li.forEach((q) => { q.firstChild.textContent = q.dataset.v; }); }; requestAnimationFrame(paso); };
+    $('.cifras li').forEach((e, i) => { e.dataset.v = e.firstChild.textContent; e.style.setProperty('--n', i); });
+    const entra = new IntersectionObserver((L) => L.forEach((q) => { if (q.isIntersecting && !q.target.classList.contains('ve')) { q.target.classList.add('ve'); if (q.target.matches('.cifras')) cuenta(q.target); } }), { rootMargin: '-9% 0px' });
+    const sale = new IntersectionObserver((L) => L.forEach((q) => { if (!q.isIntersecting) q.target.classList.remove('ve'); }));
+    $('.texto, .jefes, .cifras, .marca, .cierre').forEach((e) => { entra.observe(e); sale.observe(e); });
+  }
+  const pon = (l) => { const t = T[l]; document.documentElement.lang = S.value = l; $('[data-t]').forEach((e) => { e.textContent = t[e.dataset.t]; }); $('[data-a]').forEach((e) => { e.setAttribute('aria-label', t[e.dataset.a]); }); $('[data-i]').forEach((e) => { e.src = `img/${e.dataset.i}-${l}.webp`; }); $('[data-l]').forEach((e) => { e.href = `${e.dataset.l}.html#${l}`; }); };
+  S.onchange = () => { pon(S.value); history.replaceState(null, '', '?l=' + S.value); };
+  pon([new URLSearchParams(location.search).get('l'), ...(navigator.languages || []).map((x) => x.slice(0, 2)), 'es'].find((x) => Object.hasOwn(T, x)));
+  // Las imágenes de abajo se preparan de una en una al terminar la carga, para que no haya tirones al deslizar
+  addEventListener('load', () => setTimeout(async () => { for (const i of document.images) { i.loading = 'eager'; try { await i.decode(); } catch (e) { /* se verá al llegar */ } } }, 300));
+}</script>
 </body>
 </html>
